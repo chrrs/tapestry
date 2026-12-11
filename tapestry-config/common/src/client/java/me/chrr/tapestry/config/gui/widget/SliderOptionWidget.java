@@ -79,8 +79,8 @@ public abstract class SliderOptionWidget<N extends Number> extends OptionWidget<
     }
 
     @Override
-    protected void extractOptionWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        int sliderWidth = this.isHoveredOrFocused() ? SLIDER_WIDTH : SLIDER_WIDTH / 4;
+    protected void extractOptionWidget(GuiGraphicsExtractor graphics) {
+        int sliderWidth = this.isHighlighted() ? SLIDER_WIDTH : SLIDER_WIDTH / 4;
         int availableWidth = this.getWidth() - sliderWidth - 4;
         this.extractOptionLabel(graphics, availableWidth);
         this.extractValueLabel(graphics, sliderWidth + 4, availableWidth);
@@ -104,7 +104,7 @@ public abstract class SliderOptionWidget<N extends Number> extends OptionWidget<
         graphics.fill(thumbX + 1, thumbY + 1, thumbX + thumbWidth + 1, thumbY + thumbHeight + 1, shadow);
         graphics.fill(thumbX, thumbY, thumbX + thumbWidth, thumbY + thumbHeight, color);
 
-        isHoveringSlider = this.isHovered() && mouseX >= sliderMinX && mouseX <= sliderMaxX;
+        isHoveringSlider = this.isHovered() && graphics.mouseX() >= sliderMinX && graphics.mouseY() <= sliderMaxX;
     }
 
     @Override

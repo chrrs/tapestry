@@ -5,12 +5,12 @@ import me.chrr.tapestry.config.gui.widget.*;
 import me.chrr.tapestry.config.value.Constraint;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;
@@ -22,6 +22,9 @@ import java.util.List;
 @NullMarked
 @ApiStatus.Internal
 public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
+    private static final Identifier INWORLD_HEADER_SEPARATOR = Identifier.withDefaultNamespace("textures/gui/inworld_header_separator.png");
+    private static final Identifier INWORLD_FOOTER_SEPARATOR = Identifier.withDefaultNamespace("textures/gui/inworld_footer_separator.png");
+
     private final boolean showHeaderSeparator;
 
     public OptionList(Minecraft minecraft, boolean showHeaderSeparator, int width, int height, int y) {
@@ -53,12 +56,12 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
     @Override
     protected void extractListSeparators(GuiGraphicsExtractor GuiGraphicsExtractor) {
         if (this.showHeaderSeparator) {
-            Identifier headerSeparator = this.minecraft.level == null ? Screen.HEADER_SEPARATOR : Screen.INWORLD_HEADER_SEPARATOR;
-            GuiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, headerSeparator, this.getX(), this.getY() - 2, 0f, 0f, this.getWidth(), 2, 32, 2);
+            Identifier headerSeparator = this.minecraft.level == null ? Screen.HEADER_SEPARATOR : INWORLD_HEADER_SEPARATOR;
+            GuiGraphicsExtractor.blit(GuiPipeline.TEXTURED, headerSeparator, this.getX(), this.getY() - 2, 0f, 0f, this.getWidth(), 2, 32, 2);
         }
 
-        Identifier footerSeparator = this.minecraft.level == null ? Screen.FOOTER_SEPARATOR : Screen.INWORLD_FOOTER_SEPARATOR;
-        GuiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, footerSeparator, this.getX(), this.getBottom(), 0f, 0f, this.getWidth(), 2, 32, 2);
+        Identifier footerSeparator = this.minecraft.level == null ? Screen.FOOTER_SEPARATOR : INWORLD_FOOTER_SEPARATOR;
+        GuiGraphicsExtractor.blit(GuiPipeline.TEXTURED, footerSeparator, this.getX(), this.getBottom(), 0f, 0f, this.getWidth(), 2, 32, 2);
     }
 
     /// Construct a suitable option widget for the given option, according to its type and constraint.
@@ -110,9 +113,9 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int x, int y, boolean bl, float delta) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             this.widget.setPosition(this.getContentX() + 2, this.getContentBottom() - minecraft.font.lineHeight);
-            this.widget.extractRenderState(graphics, x, y, delta);
+            this.widget.extractRenderState(graphics);
         }
 
         @Override
@@ -145,15 +148,15 @@ public class OptionList extends ContainerObjectSelectionList<OptionList.Entry> {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int x, int y, boolean isHovering, float delta) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             this.widget.setPosition(this.getContentX(), this.getContentY());
             this.widget.setSize(this.getContentWidth() - this.getContentHeight() - 4, this.getContentHeight());
-            this.widget.extractRenderState(graphics, x, y, delta);
+            this.widget.extractRenderState(graphics);
 
             this.reset.active = this.optionProxy.isChanged();
             this.reset.setPosition(this.getContentRight() - this.getContentHeight(), this.getContentY());
             this.reset.setSize(this.getContentHeight(), this.getContentHeight());
-            this.reset.extractRenderState(graphics, x, y, delta);
+            this.reset.extractRenderState(graphics);
         }
 
         @Override

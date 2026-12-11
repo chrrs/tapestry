@@ -1,11 +1,11 @@
 package me.chrr.tapestry.config.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -36,16 +36,16 @@ public class IconButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor GuiGraphicsExtractor, int mouseX, int mouseY, float partialTick) {
-        this.extractDefaultSprite(GuiGraphicsExtractor);
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        this.extractDefaultSprite(graphics);
 
         int color = this.isActive() ? CommonColors.WHITE : CommonColors.LIGHT_GRAY;
         int shadow = ARGB.scaleRGB(color, 0.25F);
 
         int x = getX() + getWidth() / 2 - 16 / 2;
         int y = getY() + getHeight() / 2 - 16 / 2;
-        GuiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, icon, x + 1, y + 1, 0, 0, 16, 16, 16, 16, shadow);
-        GuiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, icon, x, y, 0, 0, 16, 16, 16, 16, color);
+        graphics.blit(GuiPipeline.TEXTURED, icon, x + 1, y + 1, 0, 0, 16, 16, 16, 16, shadow);
+        graphics.blit(GuiPipeline.TEXTURED, icon, x, y, 0, 0, 16, 16, 16, 16, color);
     }
 
     @Override

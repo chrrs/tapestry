@@ -22,7 +22,7 @@ public class BooleanOptionWidget extends OptionWidget.Clickable<Boolean> {
     }
 
     @Override
-    protected void extractOptionWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractOptionWidget(GuiGraphicsExtractor graphics) {
         int boxSize = this.getHeight() - (2 + 4) * 2;
         int boxX = this.getRight() - 2 - 4 - boxSize;
         int boxY = this.getY() + 2 + 4;

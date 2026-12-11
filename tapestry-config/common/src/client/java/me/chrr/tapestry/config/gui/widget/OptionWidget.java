@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.WidgetTooltipHolder;
@@ -12,7 +13,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -76,18 +76,18 @@ public abstract class OptionWidget<T> extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED, SPRITES.get(this.active, this.isHoveredOrFocused()),
+                GuiPipeline.TEXTURED, SPRITES.get(this.active, this.isHighlighted()),
                 this.getX(), this.getY(), this.getWidth(), this.getHeight(),
                 ARGB.white(this.alpha));
-        this.extractOptionWidget(graphics, mouseX, mouseY, partialTick);
+        this.extractOptionWidget(graphics);
         this.handleCursor(graphics);
     }
 
     /// Render the contents of the option label with the given parameters. The background is already rendered, and
     /// should not be drawn by this function.
-    protected abstract void extractOptionWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta);
+    protected abstract void extractOptionWidget(GuiGraphicsExtractor graphics);
 
     /// The super class of an option widget that has a simple action when it is clicked.
     @NullMarked
@@ -116,8 +116,8 @@ public abstract class OptionWidget<T> extends AbstractWidget {
         }
 
         @Override
-        protected void extractOptionWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-            super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+        protected void extractOptionWidget(GuiGraphicsExtractor graphics) {
+            super.extractWidgetRenderState(graphics);
             this.handleCursor(graphics);
         }
 

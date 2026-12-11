@@ -28,11 +28,12 @@ repositories {
 dependencies {
     implementation("com.google.code.gson:gson:2.13.2")
     implementation("io.hotmoka:toml4j:0.7.3")
+    implementation("net.fabricmc:class-tweaker:0.3.0")
 
     fun plugin(id: String, version: String) = "$id:$id.gradle.plugin:$version"
-    implementation(plugin("net.fabricmc.fabric-loom", "1.17.21"))
-    implementation(plugin("net.neoforged.moddev", "2.0.147"))
-    implementation(plugin("me.modmuss50.mod-publish-plugin", "2.2.0"))
+    implementation(plugin("net.fabricmc.fabric-loom", "1.19.7"))
+    implementation(plugin("net.neoforged.moddev", "2.0.149"))
+    implementation(plugin("me.modmuss50.mod-publish-plugin", "2.2.1"))
 }
 
 sourceSets {

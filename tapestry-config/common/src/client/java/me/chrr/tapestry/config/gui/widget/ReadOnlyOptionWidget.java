@@ -15,7 +15,7 @@ public class ReadOnlyOptionWidget<T> extends OptionWidget<T> {
     }
 
     @Override
-    protected void extractOptionWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractOptionWidget(GuiGraphicsExtractor graphics) {
         this.extractOptionLabel(graphics, this.getWidth());
         this.extractValueLabel(graphics, 0, this.getWidth());
         this.handleCursor(graphics);

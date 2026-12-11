@@ -64,7 +64,11 @@ public class TapestryConfigScreen extends Screen {
                     this.layout.getContentHeight(), this.layout.getHeaderHeight()));
         } else {
             // If we have more than one config, show them as tabs.
-            this.menuTabBar = this.addRenderableWidget(MenuTabBar.builder(this.tabManager, 0).addTabs(tabs).build());
+            MenuTabBar.Builder builder = MenuTabBar.builder(this.tabManager, 0);
+            for (ConfigTab tab : tabs)
+                builder.addTab(tab.getTabTitle(), tab);
+
+            this.menuTabBar = this.addRenderableWidget(builder.build());
             this.menuTabBar.selectTab(0, false);
         }
 
@@ -134,7 +138,6 @@ public class TapestryConfigScreen extends Screen {
             this.list = list;
         }
 
-        @Override
         public Component getTabTitle() {
             return this.config.getTitle();
         }
